@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpDesk Pro - Sistema TI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 font-sans text-gray-600 antialiased h-screen flex flex-col overflow-hidden">
+
+    <div id="auth-screens" class="flex-1 flex items-center justify-center p-4">
+        <div id="view-login" class="bg-white w-full max-w-md p-8 rounded-2xl shadow-xl border border-gray-100 fade-in">
+            <div class="text-center mb-8">
+                <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white text-2xl mx-auto mb-4 shadow-lg shadow-blue-200">
+                    <i class="ph-bold ph-lock-key"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900">Acesse sua conta</h1>
+                <p class="text-gray-400 text-sm mt-2">Sistema de Chamados T.I.</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Usuário</label>
+                    <div class="relative">
+                        <input type="text" id="login-username" required class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none transition bg-gray-50 focus:bg-white" placeholder="ex: nome.sobrenome">
+                        <i class="ph-bold ph-user absolute left-3 top-3.5 text-gray-400"></i>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                    <div class="relative">
+                        <input type="password" id="login-password" required class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none transition bg-gray-50 focus:bg-white" placeholder="••••••••">
+                        <i class="ph-bold ph-key absolute left-3 top-3.5 text-gray-400"></i>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition transform active:scale-95 shadow-lg shadow-blue-100">
+                    Entrar no Sistema
+                </button>
+            </form>
+            <div class="mt-6 text-center text-sm border-t border-gray-100 pt-4">
+                <p class="text-gray-500">Primeiro acesso? <a href="#" onclick="toggleAuthScreens('register')" class="text-blue-600 font-bold hover:underline">Cadastre-se aqui</a></p>
+            </div>
+        </div>
+
+        <div id="view-register" class="hidden bg-white w-full max-w-md p-8 rounded-2xl shadow-xl border border-gray-100 fade-in">
+            <div class="text-center mb-6">
+                <h1 class="text-2xl font-bold text-gray-900">Criar Nova Conta</h1>
+                <p class="text-gray-400 text-sm">Preencha para liberar seu acesso.</p>
+            </div>
+            <form onsubmit="handleRegister(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Nome Completo</label>
+                    <input type="text" id="reg-name" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none placeholder-gray-300" placeholder="Ex: João Silva">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Usuário de Login</label>
+                    <input type="text" id="reg-username" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none placeholder-gray-300" placeholder="Ex: joao.silva">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Senha</label>
+                    <input type="password" id="reg-password" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition shadow-lg shadow-green-100 mt-4">
+                    Registrar e Entrar
+                </button>
+            </form>
+            <div class="mt-6 text-center text-sm">
+                <p class="text-gray-500">Já possui cadastro? <a href="#" onclick="toggleAuthScreens('login')" class="text-blue-600 font-bold hover:underline">Voltar ao Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-screens" class="hidden h-screen flex overflow-hidden bg-gray-50">
+        
+        <aside id="sidebar" class="bg-white w-64 border-r border-gray-200 flex flex-col fixed md:relative h-full z-20 transition-transform transform -translate-x-full md:translate-x-0">
+            <div class="p-6 flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold shadow-blue-200">
+                    <i class="ph-bold ph-desktop"></i>
+                </div>
+                <span class="text-xl font-bold text-gray-800 tracking-tight">HelpDesk<span class="text-blue-600">.pro</span></span>
+            </div>
+
+            <nav class="flex-1 px-4 space-y-2 mt-4">
+                <a href="#" onclick="navigate('dashboard')" id="nav-dashboard" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-50 text-blue-700 font-medium transition-colors">
+                    <i class="ph ph-squares-four text-xl"></i> Visão Geral
+                </a>
+                <a href="#" onclick="navigate('new-ticket')" id="nav-new-ticket" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-500 font-medium transition-colors">
+                    <i class="ph ph-plus-circle text-xl"></i> Abrir Chamado
+                </a>
+                
+                <a href="#" onclick="navigate('users')" id="nav-users" class="hidden nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-50 text-gray-500 font-medium transition-colors">
+                    <i class="ph ph-users text-xl"></i> Equipe & Permissões
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-gray-100 bg-gray-50/50">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold shadow-sm text-sm">
+                        <span id="user-initials">US</span>
+                    </div>
+                    <div class="overflow-hidden">
+                        <p id="user-name" class="text-sm font-bold text-gray-900 truncate">Usuario</p>
+                        <p id="user-role-label" class="text-xs text-blue-600 font-medium uppercase tracking-wider">User</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="w-full flex items-center justify-center gap-2 text-sm text-red-600 hover:bg-red-50 py-2 rounded-lg transition border border-transparent hover:border-red-100">
+                    <i class="ph-bold ph-sign-out"></i> Sair
+                </button>
+            </div>
+        </aside>
+
+        <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/20 z-10 hidden md:hidden"></div>
+
+        <main class="flex-1 flex flex-col min-w-0 h-full relative">
+            <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-6 md:px-8">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleSidebar()" class="md:hidden text-gray-500 text-2xl"><i class="ph ph-list"></i></button>
+                    <h1 id="page-title" class="text-xl font-bold text-gray-800">Painel de Controle</h1>
+                </div>
+                <div id="admin-badge" class="hidden flex items-center gap-2 bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-xs font-bold border border-purple-100">
+                    <i class="ph-fill ph-shield-check"></i> ADMIN
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-4 md:p-8 scroll-smooth">
+                
+                <div id="view-dashboard" class="fade-in">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                        <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center justify-between">
+                            <div><p class="text-gray-500 text-sm font-medium">Abertos</p><h3 id="stat-open" class="text-2xl font-bold text-gray-800">0</h3></div>
+                            <div class="p-3 bg-blue-50 rounded-lg text-blue-600"><i class="ph ph-ticket text-2xl"></i></div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center justify-between">
+                            <div><p class="text-gray-500 text-sm font-medium">Em Andamento</p><h3 id="stat-progress" class="text-2xl font-bold text-gray-800">0</h3></div>
+                            <div class="p-3 bg-amber-50 rounded-lg text-amber-600"><i class="ph ph-clock text-2xl"></i></div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center justify-between">
+                            <div><p class="text-gray-500 text-sm font-medium">Resolvidos</p><h3 id="stat-resolved" class="text-2xl font-bold text-gray-800">0</h3></div>
+                            <div class="p-3 bg-green-50 rounded-lg text-green-600"><i class="ph ph-check-circle text-2xl"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden min-h-[400px]">
+                        <div class="p-5 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+                            <h2 class="font-bold text-gray-800">Chamados Registrados</h2>
+                            <button onclick="navigate('new-ticket')" class="text-sm bg-white border border-gray-200 px-3 py-1.5 rounded-lg text-gray-600 hover:text-blue-600 hover:border-blue-200 transition shadow-sm font-medium">
+                                <i class="ph-bold ph-plus inline mr-1"></i> Novo Chamado
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm text-gray-600">
+                                <thead class="bg-gray-50 text-gray-500 font-medium uppercase text-xs border-b border-gray-100">
+                                    <tr>
+                                        <th class="p-4 w-20">ID</th>
+                                        <th class="p-4">Solicitante</th>
+                                        <th class="p-4">Assunto</th>
+                                        <th class="p-4">Status</th>
+                                        <th class="p-4">Prioridade</th>
+                                        <th class="p-4 text-right">Data</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ticket-table-body" class="divide-y divide-gray-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-new-ticket" class="hidden fade-in max-w-3xl mx-auto mt-4">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-6 border-b border-gray-100 bg-gray-50 flex items-center gap-3">
+                            <div class="bg-blue-100 p-2 rounded-lg text-blue-600"><i class="ph-bold ph-pencil-simple"></i></div>
+                            <div>
+                                <h2 class="text-lg font-bold text-gray-900">Novo Chamado</h2>
+                                <p class="text-gray-500 text-xs uppercase font-medium">Descreva o problema detalhadamente</p>
+                            </div>
+                        </div>
+                        <form id="form-ticket" class="p-6 space-y-6" onsubmit="handleCreateTicket(event)">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Assunto</label>
+                                <input required id="input-subject" type="text" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Ex: Impressora não imprime...">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Departamento</label>
+                                    <select id="input-dept" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-white outline-none">
+                                        <option>Financeiro</option>
+                                        <option>RH</option>
+                                        <option>TI</option>
+                                        <option>Comercial</option>
+                                        <option>Logística</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Urgência</label>
+                                    <select id="input-priority" class="w-full px-4 py-2.5 border border-gray-300 rounded-lg bg-white outline-none">
+                                        <option value="Baixa">Baixa</option>
+                                        <option value="Média" selected>Média</option>
+                                        <option value="Alta">Alta</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Descrição</label>
+                                <textarea required id="input-desc" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none"></textarea>
+                            </div>
+                            <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                                <button type="button" onclick="navigate('dashboard')" class="px-6 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition">Cancelar</button>
+                                <button type="submit" class="px-6 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-lg shadow-blue-100 transition transform active:scale-95">Criar Chamado</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="view-users" class="hidden fade-in">
+                    <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+                        <div class="p-5 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+                            <div>
+                                <h2 class="font-bold text-gray-800">Equipe Cadastrada</h2>
+                                <p class="text-xs text-gray-500">Gerencie as permissões de acesso</p>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm text-gray-600">
+                                <thead class="bg-gray-50 text-gray-500 font-medium uppercase text-xs border-b border-gray-100">
+                                    <tr>
+                                        <th class="p-4">Nome</th>
+                                        <th class="p-4">Login (Usuário)</th>
+                                        <th class="p-4">Cargo Atual</th>
+                                        <th class="p-4 text-right">Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body" class="divide-y divide-gray-100">
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
